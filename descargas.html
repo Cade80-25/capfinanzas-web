@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Descargas — Cap Finanzas</title>
+<meta name="description" content="Descarga el instalador de Cap Finanzas para Windows, macOS y Linux.">
+<style>
+:root{
+  --bg:#12141f; --bg2:#181b2c; --card:#1e2236; --border:#2a2f4a;
+  --text:#e8e9f2; --muted:#9aa0bd; --gold:#c99a3a; --gold2:#e0b95c;
+  --green:#3ecf8e; --indigo:#4f5bd5;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,-apple-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+.wrap{max-width:900px;margin:0 auto;padding:0 20px}
+header{background:linear-gradient(135deg,#161930 0%,#1c2040 100%);border-bottom:1px solid var(--border);padding:14px 0}
+nav{display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
+.logo-mark{width:40px;height:40px;border-radius:8px;background:linear-gradient(135deg,var(--indigo),var(--gold));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#fff}
+.logo b{font-size:18px;letter-spacing:.5px}
+.logo small{display:block;font-size:10px;color:var(--muted);letter-spacing:1.5px}
+.btn-link{background:transparent;border:1px solid var(--border);color:var(--text);padding:8px 14px;border-radius:6px;text-decoration:none;font-size:14px}
+.btn-link:hover{border-color:var(--gold);color:var(--gold)}
+.main{padding:30px 0}
+.hero{text-align:center;padding:40px 0}
+.hero h1{font-size:28px;line-height:1.15;margin-bottom:12px;font-weight:800}
+.hero p{color:var(--muted);font-size:16px;max-width:600px;margin:0 auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px}
+.card h3{font-size:17px;margin-bottom:10px;color:var(--text)}
+.card p{font-size:14px;color:var(--muted);margin-bottom:16px}
+.icon{font-size:32px;margin-bottom:12px}
+.btn-download{width:100%;background:var(--gold);color:#141414;font-weight:800;padding:14px;border-radius:8px;text-decoration:none;display:block;text-align:center;font-size:15px}
+.btn-download:hover{background:var(--gold2)}
+.nota{font-size:13px;color:var(--muted);margin-top:8px;display:block}
+.alert{margin-bottom:16px;padding:12px;border-radius:8px;font-size:14px;display:none}
+.alert.error{background:rgba(224,92,92,.15);border:1px solid rgba(224,92,92,.3);color:#e05c5c}
+.alert.info{background:rgba(79,91,213,.15);border:1px solid rgba(79,91,213,.3);color:#aab4ff}
+.footer{margin-top:30px;text-align:center;color:var(--muted);font-size:13px}
+.footer a{color:var(--muted);text-decoration:none}
+.footer a:hover{color:var(--gold)}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+<a class="logo" href="/"><div class="logo-mark">CF</div><div><b>CAP FINANZAS</b><small>TU DINERO, CLARO</small></div></a>
+<a href="/" class="btn-link">Volver a la landing</a>
+</nav></div></header>
+
+<div class="main"><div class="wrap">
+<div class="hero"><div class="wrap">
+<h1>Descargar Cap Finanzas</h1>
+<p>Elige tu plataforma y comienza tu prueba gratuita de 30 días.</p>
+</div></div>
+
+<div id="alert-info" class="alert info"></div>
+<div id="alert-error" class="alert error"></div>
+
+<div class="grid">
+<!-- Windows -->
+<div class="card">
+<div class="icon">🪟</div>
+<h3>Windows 10/11</h3>
+<p>Instalador nativo para Windows. Funciona 100% offline sin cuenta ni internet.</p>
+<a href="https://github.com/Cade80-25/Cap-Finanzas/releases/latest" class="btn-download" target="_blank">Descargar para Windows</a>
+<span class="nota">EXE · Versión 1.2.0</span>
+</div>
+
+<!-- macOS -->
+<div class="card">
+<div class="icon">🍎</div>
+<h3>macOS</h3>
+<p>Instalador para Mac con chip Intel o Apple Silicon.</p>
+<a href="https://github.com/Cade80-25/Cap-Finanzas/releases/latest" class="btn-download" target="_blank">Descargar para macOS</a>
+<span class="nota">DMG · Versión 1.2.0</span>
+</div>
+
+<!-- Linux -->
+<div class="card">
+<div class="icon">🐧</div>
+<h3>Linux</h3>
+<p>AppImage para distribuciones Linux principales.</p>
+<a href="https://github.com/Cade80-25/Cap-Finanzas/releases/latest" class="btn-download" target="_blank">Descargar para Linux</a>
+<span class="nota">AppImage · Versión 1.2.0</span>
+</div>
+
+<!-- Android -->
+<div class="card">
+<div class="icon">📱</div>
+<h3>Android</h3>
+<p>APK para sincronizar finanzas entre tu PC y celular.</p>
+<a href="https://github.com/Cade80-25/Cap-Finanzas/releases/latest" class="btn-download" target="_blank">Descargar APK</a>
+<span class="nota">APK · Versión 1.2.0</span>
+</div>
+</div>
+
+<div class="card" style="margin-top:24px">
+<h3>¿Cómo instalar?</h3>
+<ol style="margin-left:20px;color:var(--muted);font-size:14px">
+<li>Descarga el instalador para tu sistema operativo.</li>
+<li>Ejecútalo y sigue los pasos del asistente.</li>
+<li>Abre Cap Finanzas y comienza tu prueba gratuita de 30 días.</li>
+<li>Si ya tienes licencia, inicia sesión con tu correo para activarla.</li>
+</ol>
+</div>
+
+<div class="footer">
+<p>¿Problemas con la descarga? <a href="mailto:soporte@capfinanzas.com">Contáctanos</a></p>
+<p>© 2026 Cap Finanzas. Tu dinero, tus reglas — sin sorpresas.</p>
+</div>
+</div></div>
+</body>
+</html>

@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mi cuenta — Cap Finanzas</title>
+<meta name="description" content="Gestiona tu licencia, dispositivos y descargas de Cap Finanzas.">
+<style>
+:root{
+  --bg:#12141f; --bg2:#181b2c; --card:#1e2236; --border:#2a2f4a;
+  --text:#e8e9f2; --muted:#9aa0bd; --gold:#c99a3a; --gold2:#e0b95c;
+  --green:#3ecf8e; --indigo:#4f5bd5;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,-apple-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+.wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+header{background:linear-gradient(135deg,#161930 0%,#1c2040 100%);border-bottom:1px solid var(--border);padding:14px 0;position:sticky;top:0;z-index:10}
+nav{display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
+.logo-mark{width:40px;height:40px;border-radius:8px;background:linear-gradient(135deg,var(--indigo),var(--gold));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;color:#fff}
+.logo b{font-size:18px;letter-spacing:.5px}
+.logo small{display:block;font-size:10px;color:var(--muted);letter-spacing:1.5px}
+.btn-link{background:transparent;border:1px solid var(--border);color:var(--text);padding:8px 14px;border-radius:6px;text-decoration:none;font-size:14px}
+.btn-link:hover{border-color:var(--gold);color:var(--gold)}
+.btn-primary{background:linear-gradient(90deg,var(--gold),var(--gold2));color:#141414;font-weight:800;padding:10px 20px;border-radius:6px;text-decoration:none;font-size:14px}
+.btn-primary:hover{filter:brightness(1.05)}
+.btn-logout{background:transparent;border:1px solid var(--border);color:var(--muted);padding:8px 14px;border-radius:6px;text-decoration:none;font-size:14px}
+.btn-logout:hover{border-color:#e05c5c;color:#e05c5c}
+.main{padding:30px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px}
+.card h2{font-size:17px;margin-bottom:16px;color:var(--text)}
+.plan-badge{display:inline-block;padding:6px 12px;border-radius:6px;font-size:13px;font-weight:700;margin-bottom:12px}
+.plan-personal{background:rgba(62,207,142,.15);color:#3ecf8e;border:1px solid rgba(62,207,142,.3)}
+.plan-empresarial{background:rgba(201,154,58,.15);color:#c99a3a;border:1px solid rgba(201,154,58,.3)}
+.plan-prueba{background:rgba(79,91,213,.15);color:#aab4ff;border:1px solid rgba(79,91,213,.3)}
+.estado-activa{color:#3ecf8e}
+.estado-expirada{color:#e05c5c}
+.metric{font-size:34px;font-weight:800;margin:6px 0;color:var(--text)}
+.metric-label{font-size:13px;color:var(--muted)}
+.btn-download{width:100%;background:var(--gold);color:#141414;font-weight:800;padding:14px;border-radius:8px;text-decoration:none;display:block;text-align:center;margin-top:10px;font-size:15px}
+.btn-download:hover{background:var(--gold2)}
+ul.dispositivos{list-style:none;padding:0}
+ul.dispositivos li{background:var(--bg2);border:1px solid var(--border);border-radius:8px;padding:12px;margin-bottom:10px;display:flex;justify-content:space-between;align-items:center}
+.dispositivo-info .nombre{font-weight:600;color:var(--text)}
+.dispositivo-info .plataforma{font-size:12px;color:var(--muted)}
+.dispositivo-info .ultimo{font-size:12px;color:var(--muted)}
+.btn-remover{background:transparent;border:none;color:#e05c5c;font-size:13px;cursor:pointer}
+.btn-remover:hover{text-decoration:underline}
+.alert{margin-bottom:16px;padding:12px;border-radius:8px;font-size:14px;display:none}
+.alert.error{background:rgba(224,92,92,.15);border:1px solid rgba(224,92,92,.3);color:#e05c5c}
+.alert.success{background:rgba(62,207,142,.15);border:1px solid rgba(62,207,142,.3);color:#3ecf8e}
+.empty-state{text-align:center;padding:40px;color:var(--muted)}
+.empty-state b{color:var(--text)}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+<a class="logo" href="/"><div class="logo-mark">CF</div><div><b>CAP FINANZAS</b><small>TU DINERO, CLARO</small></div></a>
+<a href="/login.html" class="btn-link">Volver a la landing</a>
+<button class="btn-logout" id="btn-logout">Cerrar sesión</button>
+</nav></div></header>
+
+<div class="main"><div class="wrap">
+<div id="alert-error" class="alert error"></div>
+<div id="alert-success" class="alert success"></div>
+
+<div id="auth-required" style="display:none;text-align:center;padding:60px 20px;color:var(--muted)">
+<p>Necesitas iniciar sesión para ver tu cuenta.</p>
+<a href="/login.html" class="btn-primary">Iniciar sesión</a>
+</div>
+
+<div id="dashboard-content" style="display:none">
+<div class="grid">
+<!-- Licencia -->
+<div class="card">
+<h2>Tu licencia</h2>
+<div id="plan-badge" class="plan-badge plan-prueba">Prueba gratuita</div>
+<div class="metric" id="metric-plan">—</div>
+<div class="metric-label" id="metric-plan-label">Plan</div>
+<div id="licencia-detalle" style="margin-top:14px;font-size:14px;color:var(--muted)"></div>
+<a href="/descargas.html" class="btn-download">Descargar instalador</a>
+</div>
+
+<!-- Dispositivos -->
+<div class="card">
+<h2>Dispositivos vinculados</h2>
+<div class="metric" id="metric-dispositivos">0</div>
+<div class="metric-label">Dispositivos activos (máx. 5)</div>
+<ul id="lista-dispositivos" class="dispositivos">
+<li class="empty-state"><b>No hay dispositivos vinculados.</b> Instala Cap Finanzas en tu PC o móvil e inicia sesión para vincularlo.</li>
+</ul>
+</div>
+
+<!-- Estado de cuenta -->
+<div class="card">
+<h2>Estado de cuenta</h2>
+<div style="margin-bottom:14px"><span class="metric-label">Correo</span><div id="email-usuario" style="font-size:15px;color:var(--text)"></div></div>
+<div style="margin-bottom:14px"><span class="metric-label">Miembro desde</span><div id="fecha-creacion" style="font-size:15px;color:var(--text)"></div></div>
+<div><span class="metric-label">Próximo pago</span><div id="proximo-pago" style="font-size:15px;color:var(--text)"></div></div>
+</div>
+</div>
+</div>
+</div></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = 'https://vpxqgxehmealrwbwmicm.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable__SutQjL_GT6tiL8y5zbH4A_fdhP7taQ';
+const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+const authRequired = document.getElementById('auth-required');
+const dashboardContent = document.getElementById('dashboard-content');
+const btnLogout = document.getElementById('btn-logout');
+
+function showAlert(el, msg, type){
+  el.textContent = msg;
+  el.className = 'alert ' + (type||'error');
+  el.style.display = 'block';
+  setTimeout(()=>{ el.style.display='none'; }, 5000);
+}
+
+btnLogout.addEventListener('click', async ()=>{
+  await supabase.auth.signOut();
+  window.location.href = '/login.html';
+});
+
+// Escuchar cambios de auth
+supabase.auth.onAuthStateChange(async (event, session)=>{
+  if(event === 'SIGNED_IN' || event === 'TOKEN_REFRESHED'){
+    if(session){
+      cargarDashboard(session.user);
+    }
+  } else if(event === 'SIGNED_OUT'){
+    authRequired.style.display='block';
+    dashboardContent.style.display='none';
+  }
+});
+
+// Verificar sesión existente al cargar
+const { data: { session } } = await supabase.auth.getSession();
+if(session){
+  cargarDashboard(session.user);
+} else {
+  authRequired.style.display='block';
+}
+
+async function cargarDashboard(user){
+  authRequired.style.display='none';
+  dashboardContent.style.display='block';
+
+  document.getElementById('email-usuario').textContent = user.email;
+  const fechaCreacion = new Date(user.created_at).toLocaleDateString('es-ES');
+  document.getElementById('fecha-creacion').textContent = fechaCreacion;
+
+  // Cargar licencias del usuario
+  const { data: licencias, error } = await supabase
+    .from('licencias')
+    .select('*')
+    .order('creado_en', { ascending: false })
+    .limit(1);
+
+  if(error){
+    showAlert(document.getElementById('alert-error'), 'Error al cargar licencias: ' + error.message, 'error');
+    return;
+  }
+
+  const licencia = licencias && licencias[0];
+  const badge = document.getElementById('plan-badge');
+  const metricPlan = document.getElementById('metric-plan');
+  const metricPlanLabel = document.getElementById('metric-plan-label');
+  const detalle = document.getElementById('licencia-detalle');
+
+  if(!licencia || licencia.estado === 'prueba'){
+    badge.textContent = 'Prueba gratuita';
+    badge.className = 'plan-badge plan-prueba';
+    metricPlan.textContent = 'Prueba';
+    metricPlanLabel.textContent = 'Plan actual';
+    detalle.innerHTML = '<b>Estado:</b> Prueba gratuita de 30 días<br><b>Dispositivos:</b> 0 / 5';
+  } else {
+    const planTexto = licencia.plan === 'personal' ? 'Personal' : 'Empresarial';
+    badge.textContent = planTexto + (licencia.estado === 'activa' ? ' — Activa' : ' — ' + licencia.estado);
+    badge.className = 'plan-badge plan-' + licencia.plan + (licencia.estado === 'activa' ? '' : ' expirada');
+    metricPlan.textContent = licencia.plan === 'personal' ? '$20 USD' : '$100 USD';
+    metricPlanLabel.textContent = licencia.plan === 'personal' ? 'Pago único' : 'Semestral';
+    const vencimiento = licencia.fecha_vencimiento ? new Date(licencia.fecha_vencimiento).toLocaleDateString('es-ES') : '—';
+    detalle.innerHTML = '<b>Estado:</b> <span class="estado-' + licencia.estado + '">' + licencia.estado + '</span><br>' +
+                        '<b>Vencimiento:</b> ' + vencimiento + '<br>' +
+                        '<b>Dispositivos:</b> ' + licencia.dispositivos_activos + ' / ' + licencia.dispositivos_maximos;
+    document.getElementById('proximo-pago').textContent = vencimiento;
+  }
+
+  // Cargar dispositivos vinculados
+  const { data: dispositivos } = await supabase
+    .from('dispositivos_vinculados')
+    .select('*')
+    .order('ultimo_sync', { ascending: false });
+
+  const lista = document.getElementById('lista-dispositivos');
+  const metricDisp = document.getElementById('metric-dispositivos');
+
+  if(!dispositivos || dispositivos.length === 0){
+    lista.innerHTML = '<li class="empty-state"><b>No hay dispositivos vinculados.</b> Instala Cap Finanzas en tu PC o móvil e inicia sesión para vincularlo.</li>';
+    metricDisp.textContent = '0';
+  } else {
+    lista.innerHTML = '';
+    dispositivos.forEach(d=>{
+      const li = document.createElement('li');
+      li.innerHTML = `
+        <div class="dispositivo-info">
+          <div class="nombre">${escapeHtml(d.nombre_dispositivo)}</div>
+          <div class="plataforma">${d.plataforma}</div>
+          <div class="ultimo">Último sync: ${new Date(d.ultimo_sync).toLocaleString('es-ES')}</div>
+        </div>
+        <button class="btn-remover" onclick="removerDispositivo('${d.id}')">Remover</button>
+      `;
+      lista.appendChild(li);
+    });
+    metricDisp.textContent = dispositivos.length;
+  }
+}
+
+function escapeHtml(s){ return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }
+
+window.removerDispositivo = async (id)=>{
+  if(!confirm('¿Remover este dispositivo? Perderás la sincronización desde ahí.')) return;
+  const { error } = await supabase.from('dispositivos_vinculados').delete().eq('id', id);
+  if(error){
+    showAlert(document.getElementById('alert-error'), error.message, 'error');
+  } else {
+    showAlert(document.getElementById('alert-success'), 'Dispositivo removido', 'success');
+    location.reload();
+  }
+}
+</script>
+</body>
+</html>

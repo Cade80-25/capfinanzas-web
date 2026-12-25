@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Iniciar sesión — Cap Finanzas</title>
+<meta name="description" content="Accede a tu cuenta de Cap Finanzas para gestionar tu licencia, dispositivos y descargas.">
+<style>
+:root{
+  --bg:#12141f; --bg2:#181b2c; --card:#1e2236; --border:#2a2f4a;
+  --text:#e8e9f2; --muted:#9aa0bd; --gold:#c99a3a; --gold2:#e0b95c;
+  --green:#3ecf8e; --indigo:#4f5bd5;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,-apple-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6}
+.wrap{max-width:460px;margin:0 auto;padding:0 20px}
+header{background:linear-gradient(135deg,#161930 0%,#1c2040 100%);border-bottom:1px solid var(--border);padding:18px 0}
+nav{display:flex;justify-content:space-between;align-items:center}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none;color:var(--text)}
+.logo-mark{width:42px;height:42px;border-radius:10px;background:linear-gradient(135deg,var(--indigo),var(--gold));display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#fff}
+.logo b{font-size:19px;letter-spacing:.5px}
+.logo small{display:block;font-size:10.5px;color:var(--muted);letter-spacing:1.5px}
+.hero{text-align:center;padding:50px 0 30px}
+.hero h1{font-size:28px;line-height:1.15;margin-bottom:12px;font-weight:800}
+.hero p{color:var(--muted);font-size:16px;max-width:460px;margin:0 auto 6px}
+.hero p.muted{font-size:13px;color:var(--muted);margin-top:2px}
+.card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:32px;margin-top:24px}
+.form-group{margin-bottom:18px}
+.form-group label{display:block;margin-bottom:6px;color:var(--text);font-size:14px;font-weight:600}
+.form-group input{width:100%;padding:12px 14px;border:1px solid var(--border);border-radius:8px;background:var(--bg2);color:var(--text);font-size:15px}
+.form-group input:focus{border-color:var(--gold);outline:none}
+.btn{width:100%;background:linear-gradient(90deg,var(--gold),var(--gold2));color:#141414;font-weight:800;padding:14px;border-radius:8px;text-decoration:none;display:block;margin-top:8px;text-align:center;font-size:16px}
+.btn:hover{filter:brightness(1.05)}
+.divider{margin:20px 0;text-align:center;color:var(--muted);font-size:13px}
+.divider::before{content:"";display:inline-block;width:35%;height:1px;background:var(--border);vertical-align:middle;margin-right:8px}
+.divider::after{content:"";display:inline-block;width:35%;height:1px;background:var(--border);vertical-align:middle;margin-left:8px}
+.btn-outline{width:100%;background:transparent;border:1px solid var(--border);color:var(--text);font-weight:600;padding:12px;border-radius:8px;text-decoration:none;display:block;margin-top:10px;text-align:center;font-size:15px}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold)}
+.footer{margin-top:30px;text-align:center;color:var(--muted);font-size:13px}
+.footer a{color:var(--muted);text-decoration:none}
+.footer a:hover{color:var(--gold)}
+.alert{margin-bottom:16px;padding:12px;border-radius:8px;font-size:14px;display:none}
+.alert.error{background:rgba(224,92,92,.15);border:1px solid rgba(224,92,92,.3);color:#e05c5c}
+.alert.success{background:rgba(62,207,142,.15);border:1px solid rgba(62,207,142,.3);color:#3ecf8e}
+</style>
+</head>
+<body>
+<header><div class="wrap"><nav>
+<a class="logo" href="/"><div class="logo-mark">CF</div><div><b>CAP FINANZAS</b><small>TU DINERO, CLARO</small></div></a>
+</nav></div></header>
+
+<div class="hero"><div class="wrap">
+<h1>Iniciar sesión</h1>
+<p>Accede a tu cuenta para gestionar tu licencia, dispositivos y descargas.</p>
+<p class="muted">¿No tienes cuenta? <a href="/registro.html" style="color:var(--gold);text-decoration:none;cursor:pointer">Regístrate aquí</a></p>
+</div></div>
+
+<div class="wrap">
+<div id="alert-error" class="alert error"></div>
+<div id="alert-success" class="alert success"></div>
+
+<div class="card">
+<form id="login-form">
+<div class="form-group">
+<label>Correo electrónico</label>
+<input type="email" id="email" placeholder="tu@correo.com" required>
+</div>
+<div class="form-group">
+<label>Contraseña</label>
+<input type="password" id="password" placeholder="••••••••" required>
+</div>
+<button type="submit" class="btn" id="submit-btn">Iniciar sesión</button>
+</form>
+</div>
+
+<div class="divider">o continúa con</div>
+
+<a href="#" class="btn-outline">Google</a>
+<a href="#" class="btn-outline">GitHub</a>
+
+<div class="footer">
+<p>¿Olvidaste tu contraseña? <a href="/reset-password.html">Restablecer aquí</a></p>
+<p>¿Necesitas ayuda? Escríbenos a <a href="mailto:soporte@capfinanzas.com">soporte@capfinanzas.com</a></p>
+<p>© 2026 Cap Finanzas. Tu dinero, tus reglas — sin sorpresas.</p>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+// Configuración Supabase (clave pública — seguro para frontend)
+const SUPABASE_URL = 'https://vpxqgxehmealrwbwmicm.supabase.co';
+const SUPABASE_ANON_KEY = 'sb_publishable__SutQjL_GT6tiL8y5zbH4A_fdhP7taQ';
+const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+const form = document.getElementById('login-form');
+const alertError = document.getElementById('alert-error');
+const alertSuccess = document.getElementById('alert-success');
+const submitBtn = document.getElementById('submit-btn');
+
+function showAlert(el, msg, type){
+  el.textContent = msg;
+  el.className = 'alert ' + (type||'error');
+  el.style.display = 'block';
+  setTimeout(()=>{ el.style.display='none'; }, 5000);
+}
+
+form.addEventListener('submit', async (e)=>{
+  e.preventDefault();
+  const email = document.getElementById('email').value.trim();
+  const password = document.getElementById('password').value;
+  submitBtn.disabled = true;
+  submitBtn.textContent = 'Conectando...';
+  alertError.style.display='none';
+  alertSuccess.style.display='none';
+
+  const { data, error } = await supabase.auth.signInWithPassword({ email, password });
+  if(error){
+    showAlert(alertError, error.message || 'Error al iniciar sesión', 'error');
+    submitBtn.disabled = false;
+    submitBtn.textContent = 'Iniciar sesión';
+    return;
+  }
+  showAlert(alertSuccess, '¡Bienvenido! Redirigiendo...', 'success');
+  // Redirigir al dashboard después de un breve delay para mostrar el mensaje
+  setTimeout(()=>{
+    window.location.href = '/dashboard.html';
+  }, 800);
+});
+</script>
+</body>
+</html>
